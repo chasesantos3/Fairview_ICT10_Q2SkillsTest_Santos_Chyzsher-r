@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>School Club Information</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #ffeaf4;
+        font-family: "Poppins", sans-serif;
+    }
+    .card {
+        background-color: white;
+        border-radius: 15px;
+        border: 2px solid #ffb7d5;
+    }
+    h1 {
+        color: #d14b86;
+        font-weight: 700;
+    }
+    .btn-pink {
+        background-color: #d14b86;
+        color: white;
+        border-radius: 10px;
+    }
+    .btn-pink:hover {
+        background-color: #b73a70;
+    }
+</style>
+</head>
+
+<body>
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1>OB's Club's FV edition</h1>
+        <hr style="border: 2px solid #d14b86;">
+    </div>
+
+    <div class="card p-4 shadow">
+        <label class="mb-2">Select a Club:</label>
+        <select id="clubSelect" class="form-select">
+            <option disabled selected>Choose a club</option>
+            <option>Marching Band</option>
+            <option>Glee Club</option>
+            <option>Dance Club</option>
+            <option>Math Club</option>
+            <option>Science Club</option>
+            <option>Communication Arts Club</option>
+            <option>COCC</option>
+            <option>Social Studies Club</option>
+            <option>Volleyball Varsity</option>
+            <option>Basketball Varsity</option>
+        </select>
+
+        <button class="btn btn-pink mt-3 w-100" onclick="showInfo()">Show Club Information</button>
+
+        <pre id="output" class="mt-4" style="white-space: pre-wrap; background:white; padding:20px; border-radius:10px; border:2px solid #ffb7d5;"></pre>
+    </div>
+</div>
+
+<script>
+function showInfo() {
+    const clubs = {
+        "Marching Band": {
+            description: "A musical performance group for marching and concerts.",
+            meeting: "Tuesday & Wednesday, 3:00–4:30 PM",
+            location: "Band Room",
+            advisor: "Mr. Emilio Alumno",
+            members: 35
+        },
+        "Glee Club": {
+            description: "A singing club for vocal performers.",
+            meeting: "Monday, 3:00–5:00 PM",
+            location: "High School Music Room",
+            advisor: "Mr. Denver Martin",
+            members: 28
+        },
+        "Dance Club": {
+            description: "Modern, hip-hop, and contemporary dance.",
+            meeting: "Tuesday, 3:00–5:00 PM",
+            location: "Teatro Preciosa",
+            advisor: "Mr. Alfred Cases",
+            members: 40
+        },
+        "Math Club": {
+            description: "For students who enjoy problem-solving.",
+            meeting: "Monday, 2:30–3:00 PM",
+            location: "Room 404",
+            advisor: "Mr. Nicole Gabuya",
+            members: 25
+        },
+        "Science Club": {
+            description: "Experiments and science exploration.",
+            meeting: "Tuesday, 3:00–4:00 PM",
+            location: "Room 404",
+            advisor: "Ms. Jameelyn Maramag",
+            members: 32
+        },
+        "Communication Arts Club": {
+            description: "Public speaking, broadcasting, creative writing.",
+            meeting: "Wed & Fri, 3:00–4:00 PM",
+            location: "Room 406",
+            advisor: "Ms. Yannis Fernandez",
+            members: 22
+        },
+        "COCC": {
+            description: "Cadet officers and leadership training.",
+            meeting: "Wednesday, 2:30–4:30 PM",
+            location: "Quadrangle / Teatro Preciosa",
+            advisor: "SSgt. Jemima David PA (Res)",
+            members: 50
+        },
+        "Social Studies Club": {
+            description: "History, culture, and current events.",
+            meeting: "Tuesday, 3:00–4:00 PM",
+            location: "Room 405",
+            advisor: "Mr. Roberto Lim Jr.",
+            members: 18
+        },
+        "Volleyball Varsity": {
+            description: "Training for volleyball competitions.",
+            meeting: "Wednesday, 3:00–4:00 PM",
+            location: "Gym",
+            advisor: "Mr. Adrian Ruiz",
+            members: 20
+        },
+        "Basketball Varsity": {
+            description: "Training for basketball competitions.",
+            meeting: "Thursday, 3:00–4:00 PM",
+            location: "Gym",
+            advisor: "Mr. Adrian Ruiz",
+            members: 22
+        }
+    };
+
+    const club = document.getElementById("clubSelect").value;
+    const info = clubs[club];
+
+    document.getElementById("output").textContent =
+        `${club}\n` +
+        `Description: ${info.description}\n` +
+        `Meeting Time: ${info.meeting}\n` +
+        `Location: ${info.location}\n` +
+        `Advisor: ${info.advisor}\n` +
+        `Number of Members: ${info.members}`;
+}
+</script>
+
+</body>
+</html>
